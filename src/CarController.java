@@ -45,12 +45,40 @@ public class CarController {
     }
 
     void gas(int amount) {
-         //TODO adapt to your needs
+        //TODO adapt to your needs
         double gas = ((double) amount) / 100;
         for (Car car : cars) {
             car.gas(gas);
         }
+    }
 
+    void brake(int amount) {
+        double brake = ((double) amount) / 100;
+        for (Car car : cars) {
+            car.brake(brake);
+        }
+    }
 
+    void turnLeft() {
+        for (Car car : cars) {
+            car.turnLeft();
+        }
+    }
+    void turnRight() {
+        for (Car car : cars) {
+            car.turnRight();
+        }
+
+    }
+    void startEngine() {
+        for (Car car : cars) {
+            car.startEngine();
+        }
+    }
+
+    void stopEngine() {
+        for (Car car : cars) {
+            car.stopEngine();
+        }
     }
 }
