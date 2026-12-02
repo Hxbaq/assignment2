@@ -115,6 +115,14 @@ public class CarView extends JFrame {
         stopButton.addActionListener(e -> {
             carC.stopEngine();
         });
+
+        turboOnButton.addActionListener(e -> {
+            carC.setTurboOn();
+        });
+
+        turboOffButton.addActionListener(e -> {
+            carC.setTurboOff();
+        });
         // Make the panel layout more compact
         this.pack();
 

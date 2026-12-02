@@ -42,9 +42,13 @@ public abstract class Car implements Movable {
        return y;
     }
 
+    public void setPosition(double x, double y) {
+        this.x = x;
+        this.y = y;
+    }
+          public Color getColor() {
+       return color;
 
-    public Color getColor() {
-        return color;
     }
 
     public void setColor(Color clr) {
@@ -112,4 +116,8 @@ public abstract class Car implements Movable {
     public void turnRight() {
         direction = (direction + 1) % 4;
     }
-}
+
+    public void reverseDirection() {
+      direction = (direction + 2) % 4;
+    }
+    }

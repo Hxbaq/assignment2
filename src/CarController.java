@@ -33,9 +33,10 @@ public class CarController {
 
             for (Car car : cars) {
                 car.move();
+                checkCollision(car);
                 int x = (int) Math.round(car.getX());
                 int y = (int) Math.round(car.getY());
-                frame.drawPanel.moveit(x, y);
+                frame.drawPanel.moveit(car,x, y);
                 // repaint() calls the paintComponent method of the panel
                 frame.drawPanel.revalidate();
                 frame.drawPanel.repaint();
@@ -43,6 +44,28 @@ public class CarController {
 
         }
     }
+    private void checkCollision(Car car) {
+        int maxX = frame.drawPanel.getWidth()
+                - frame.drawPanel.getCarWidth(car);
+
+        int maxY = frame.drawPanel.getHeight()
+                - frame.drawPanel.getCarHeight(car);
+
+        if (car.getX() < 0 || car.getX() > maxX ||
+                car.getY() < 0 || car.getY() > maxY) {
+
+            car.stopEngine();
+
+            car.setPosition(
+                    Math.max(0, Math.min(car.getX(), maxX)),
+                    Math.max(0, Math.min(car.getY(), maxY))
+            );
+
+            car.reverseDirection();
+            car.startEngine();
+        }
+    }
+
 
     void gas(int amount) {
         //TODO adapt to your needs
@@ -79,6 +102,21 @@ public class CarController {
     void stopEngine() {
         for (Car car : cars) {
             car.stopEngine();
+        }
+    }
+    void setTurboOn() {
+        for (Car car : cars) {
+            if (car instanceof Saab) {
+                ((Saab) car).setTurboOn();
+            }
+        }
+    }
+
+    void setTurboOff() {
+        for (Car car : cars) {
+            if (car instanceof Saab) {
+                ((Saab) car).setTurboOff();
+            }
         }
     }
 }
