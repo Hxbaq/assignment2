@@ -1,15 +1,11 @@
-
 import java.awt.*;
 
 public class Saab extends Car {
 
-    private boolean turboOn;
-
+    private boolean turboOn = false;
 
     public Saab() {
         super(2, 125, Color.red, "Saab95");
-        turboOn = false;
-        stopEngine();
     }
 
     public void setTurboOn() {
@@ -22,12 +18,7 @@ public class Saab extends Car {
 
     @Override
     protected double speedFactor() {
-        double turbo = 1;
-
-        if (turboOn) {
-            turbo = 1.3;
-        }
-
+        double turbo = turboOn ? 1.3 : 1;
         return getEnginePower() * 0.01 * turbo;
     }
 }

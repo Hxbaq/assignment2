@@ -1,14 +1,13 @@
 void main() {
-    // Instance of this class
     CarController cc = new CarController();
 
-    // TODO uncomment, and adapt if necessary
-    cc.cars.add(new Volvo());
+    cc.addCar(new Volvo());          // starts at (0, 0)
+
     Saab saab = new Saab();
-    saab.setPosition(0, 100);
-    cc.cars.add(saab);
+    saab.setPosition(0, 100);        // different start position than the Volvo
+    cc.addCar(saab);
 
     // Start a new view and send a reference to the controller
-    cc.frame = new CarView("CarSim 1.0", cc);
+    cc.setView(new CarView("CarSim 1.0", cc));
     cc.startTimer();
 }
