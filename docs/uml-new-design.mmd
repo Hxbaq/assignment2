@@ -1,0 +1,159 @@
+classDiagram
+    direction TB
+
+    %% ================= MODEL (no Swing imports) =================
+    class Movable {
+        <<interface>>
+        +move()
+        +turnLeft()
+        +turnRight()
+    }
+
+    class Turbo {
+        <<interface>>
+        +setTurboOn()
+        +setTurboOff()
+    }
+
+    class Direction {
+        <<enumeration>>
+        NORTH
+        EAST
+        SOUTH
+        WEST
+        +left() Direction
+        +right() Direction
+        +opposite() Direction
+    }
+
+    class Car {
+        <<abstract>>
+        -enginePower: double
+        -currentSpeed: double
+        -position: Point2D
+        -direction: Direction
+        -modelName: String
+        +gas(amount)
+        +brake(amount)
+        +startEngine()
+        +stopEngine()
+        +reverseDirection()
+        +getPosition() Point2D
+        +getModelName() String
+        #speedFactor()* double
+    }
+
+    class Volvo
+    class Saab {
+        -turboOn: boolean
+    }
+
+    class CarWorld {
+        -cars: List~Car~
+        -width: int
+        -height: int
+        -carWidth: int
+        -carHeight: int
+        -listeners: List~WorldListener~
+        +addCar(car: Car)
+        +getCars() List~Car~
+        +step()
+        +gasAll(amount)
+        +brakeAll(amount)
+        +turnLeftAll()
+        +turnRightAll()
+        +startAll()
+        +stopAll()
+        +turboOnAll()
+        +turboOffAll()
+        +addListener(l: WorldListener)
+        -keepInsideWalls(car: Car)
+    }
+
+    class WorldListener {
+        <<interface>>
+        +worldUpdated()
+    }
+
+    %% ================= CONTROLLER =================
+    class CarCommands {
+        <<interface>>
+        +gas(percent: int)
+        +brake(percent: int)
+        +turnLeft()
+        +turnRight()
+        +startAll()
+        +stopAll()
+        +turboOn()
+        +turboOff()
+    }
+
+    class CarController {
+        -world: CarWorld
+    }
+
+    class SimulationClock {
+        -timer: Timer
+        -world: CarWorld
+        +start()
+    }
+
+    %% ================= VIEW (Swing) =================
+    class CarView {
+        -commands: CarCommands
+        -drawPanel: DrawPanel
+        +worldUpdated()
+    }
+
+    class DrawPanel {
+        -world: CarWorld
+        -images: CarImages
+        #paintComponent(g)
+    }
+
+    class CarImages {
+        -cache: Map~String, BufferedImage~
+        +imageFor(modelName: String) BufferedImage
+    }
+
+    class JFrame {
+        <<Swing>>
+    }
+    class JPanel {
+        <<Swing>>
+    }
+
+    class CarApplication {
+        <<main>>
+        main()
+    }
+
+    %% ---- generalisation / realisation ----
+    Movable <|.. Car : implements
+    Car <|-- Volvo : extends
+    Car <|-- Saab : extends
+    Turbo <|.. Saab : implements
+    CarCommands <|.. CarController : implements
+    WorldListener <|.. CarView : implements
+    JFrame <|-- CarView : extends
+    JPanel <|-- DrawPanel : extends
+
+    %% ---- associations ----
+    Car --> "1" Direction : associates (direction)
+    CarWorld --> "*" Car : associates (cars)
+    CarWorld --> "*" WorldListener : associates (listeners)
+    CarController --> "1" CarWorld : associates (world)
+    SimulationClock --> "1" CarWorld : associates (world)
+    CarView --> "1" CarCommands : associates (commands)
+    CarView --> "1" DrawPanel : associates (drawPanel)
+    DrawPanel --> "1" CarWorld : associates (reads cars)
+    DrawPanel --> "1" CarImages : associates (images)
+
+    %% ---- usage dependencies ----
+    CarWorld ..> Turbo : uses (turboOnAll / turboOffAll)
+    CarApplication ..> CarWorld : uses (creates and wires)
+    CarApplication ..> CarController : uses (creates)
+    CarApplication ..> CarView : uses (creates)
+    CarApplication ..> SimulationClock : uses (creates)
+    CarApplication ..> Volvo : uses (creates)
+    CarApplication ..> Saab : uses (creates)

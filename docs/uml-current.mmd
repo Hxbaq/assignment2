@@ -1,0 +1,128 @@
+classDiagram
+    direction TB
+
+    class Movable {
+        <<interface>>
+        +move()
+        +turnLeft()
+        +turnRight()
+    }
+
+    class Car {
+        <<abstract>>
+        -nrDoors: int
+        -enginePower: double
+        -currentSpeed: double
+        -x: double
+        -y: double
+        -direction: int
+        -color: Color
+        -modelName: String
+        +gas(amount: double)
+        +brake(amount: double)
+        +startEngine()
+        +stopEngine()
+        +move()
+        +turnLeft()
+        +turnRight()
+        +reverseDirection()
+        +setPosition(x, y)
+        +getX() double
+        +getY() double
+        +getModelName() String
+        #speedFactor()* double
+    }
+
+    class Volvo {
+        -TRIM_FACTOR: double$
+        #speedFactor() double
+    }
+
+    class Saab {
+        -turboOn: boolean
+        +setTurboOn()
+        +setTurboOff()
+        #speedFactor() double
+    }
+
+    class CarController {
+        -timer: Timer
+        -frame: CarView
+        -cars: ArrayList~Car~
+        +addCar(car: Car)
+        +setView(frame: CarView)
+        +startTimer()
+        -checkCollision(car: Car)
+        ~gas(amount: int)
+        ~brake(amount: int)
+        ~turnLeft()
+        ~turnRight()
+        ~startEngine()
+        ~stopEngine()
+        ~setTurboOn()
+        ~setTurboOff()
+    }
+
+    class TimerListener {
+        <<inner class of CarController>>
+        +actionPerformed(e)
+    }
+
+    class CarView {
+        ~carC: CarController
+        ~drawPanel: DrawPanel
+        ~gasAmount: int
+        ~buttons: JButton x8
+        -initComponents(title: String)
+    }
+
+    class DrawPanel {
+        -carPoints: Map~Car, Point~
+        -images: Map~String, BufferedImage~
+        ~moveit(car: Car, x: int, y: int)
+        +getCarWidth(car: Car) int
+        +getCarHeight(car: Car) int
+        #paintComponent(g: Graphics)
+    }
+
+    class CarApplication {
+        <<main>>
+        main()
+    }
+
+    class CarTest {
+        +main(args)$
+    }
+
+    class JFrame {
+        <<Swing>>
+    }
+    class JPanel {
+        <<Swing>>
+    }
+
+    %% Realisation and generalisation
+    Movable <|.. Car : implements
+    Car <|-- Volvo : extends
+    Car <|-- Saab : extends
+    JFrame <|-- CarView : extends
+    JPanel <|-- DrawPanel : extends
+
+    %% Associations (stored in a field)
+    CarController --> "*" Car : associates (cars)
+    CarController --> "1" CarView : associates (frame)
+    CarController *-- TimerListener : associates (inner class)
+    CarView --> "1" CarController : associates (carC)
+    CarView --> "1" DrawPanel : associates (drawPanel)
+    DrawPanel --> "*" Car : associates (carPoints keys)
+
+    %% Usage dependencies (only used in method bodies)
+    CarController ..> Saab : uses (instanceof Saab, turbo)
+    CarController ..> DrawPanel : uses (moveit, getCarWidth, repaint)
+    TimerListener ..> Car : uses (move())
+    CarApplication ..> CarController : uses (creates)
+    CarApplication ..> CarView : uses (creates)
+    CarApplication ..> Volvo : uses (creates)
+    CarApplication ..> Saab : uses (creates)
+    CarTest ..> Volvo : uses
+    CarTest ..> Saab : uses
