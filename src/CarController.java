@@ -1,6 +1,10 @@
+// Java's window library 
 import javax.swing.*;
+// the "something happened" message the timer sends each tick
 import java.awt.event.ActionEvent;
+// an interface for "code that reacts to an event"
 import java.awt.event.ActionListener;
+
 import java.util.ArrayList;
 
 /*

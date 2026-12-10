@@ -1,3 +1,4 @@
+// This basically imports graphics in java 
 import java.awt.*;
 
 public abstract class Car implements Movable {

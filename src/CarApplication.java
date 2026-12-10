@@ -8,6 +8,6 @@ void main() {
     cc.addCar(saab);
 
     // Start a new view and send a reference to the controller
-    cc.setView(new CarView("CarSim 1.0", cc));
+    cc.setView(new CarView("Huss Huss Huss", cc));
     cc.startTimer();
 }
